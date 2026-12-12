@@ -39,6 +39,8 @@ OpenCV samples one frame per second. MediaPipe finds faces within each sampled f
 
 An arm obscured one crop in the first clip. In the second clip, the detector skipped a partially visible face at the bottom edge around 15 seconds. The usable-crop counts describe the saved images in these two clips.
 
+For the Week 1 learning exercise, open `week1_foundations.ipynb` in Google Colab with **File → Upload notebook** and select **Runtime → Run all**. The notebook uses a generated image to explore PyTorch tensors, a CNN edge filter and Vision Transformer patches. The default CPU runtime is sufficient. [Week 1 notebook](week1_foundations.ipynb) · [Google Colab](https://colab.research.google.com/)
+
 ### 📖 Detailed Description
 
 AI-generated faces and deepfake videos are everywhere today. In this project, you will build a **Deepfake Detection Web App** that takes an image or short video, extracts faces frame-by-frame, and predicts whether the media is **Real or AI-Manipulated**, highlighting suspicious confidence scores.
