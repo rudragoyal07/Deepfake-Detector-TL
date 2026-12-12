@@ -15,7 +15,29 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
+## Sample frames and crop faces
 
+From the repository root, download the full-range MediaPipe BlazeFace detector once. The model runs locally on the CPU.
+
+```powershell
+curl.exe -fL --create-dirs -o data/models/blaze_face_full_range.tflite https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Full-Range/resolve/main/blaze_face_full_range.tflite
+```
+
+With the project environment active, replace the example paths with your own. Use new output folders for each run.
+
+```powershell
+python sample_frames.py "C:\clips\example.mp4" "C:\clips\frames"
+python crop_faces.py "C:\clips\frames" "C:\clips\faces"
+```
+
+OpenCV samples one frame per second. MediaPipe finds faces within each sampled frame, and OpenCV saves the crops. Match each crop's timestamp to the original frame to check for obstructions or missed faces. A frame with zero detections produces zero crops. [MediaPipe Face Detector](https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector/python)
+
+| Local clip | Sampled frames | Saved crops | Visually usable crops |
+| --- | ---: | ---: | ---: |
+| First | 7 | 8 | 7 |
+| Second | 17 | 11 | 11 |
+
+An arm obscured one crop in the first clip. In the second clip, the detector skipped a partially visible face at the bottom edge around 15 seconds. The usable-crop counts describe the saved images in these two clips.
 
 ### 📖 Detailed Description
 
